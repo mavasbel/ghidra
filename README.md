@@ -1,3 +1,9 @@
+> **Fork notice.** This is `mavasbel/ghidra`, a reference fork of upstream Ghidra. The source tree is
+> upstream's, unmodified, and this repository is not maintained here. `FORK.md` records the upstream
+> location, the fork point and the purpose; `docs/decisions.md` lists the binding decisions; and
+> `docs/architecture.md` describes what the fork adds. Everything below is upstream's own
+> documentation and applies unchanged.
+
 <img src="Ghidra/Features/Base/src/main/resources/images/GHIDRA_3.png" width="400">
 
 # Ghidra Software Reverse Engineering Framework
@@ -148,3 +154,28 @@ source project.
 [security]: https://github.com/NationalSecurityAgency/ghidra/security/advisories
 [ghidradev]: GhidraBuild/EclipsePlugins/GhidraDev/GhidraDevPlugin/README.md
 [pyghidra]: Ghidra/Features/PyGhidra/README.md
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `Ghidra/` | Ghidra modules: features, framework, processors, debug, extensions, configurations |
+| `GhidraBuild/`, `GhidraDocs/` | Build tooling (Doclets, LaunchSupport, MarkdownSupport, Skeleton) and user/developer documentation |
+| `GPL/` | GPL-licensed modules, built independently (see `DevGuide.md`) |
+| `gradle/` | Gradle build logic; `./gradlew` uses `Ghidra/RuntimeScripts/support/gradle/gradle-wrapper.jar` when no `gradle-wrapper.jar` sits at the repository root |
+| `docker/`, `eclipse/`, `licenses/` | Container build, Eclipse integration, third-party license texts |
+| `FORK.md`, `docs/` | The fork's own notes: purpose, architecture, decisions |
+
+The module list is defined in `settings.gradle`.
+
+## Tests
+
+Unit tests: `gradle unitTestReport`. Integration tests: `gradle integrationTest`. Both with one
+report: `gradle combinedTestReport`. `DevGuide.md` ("Running tests") is authoritative and adds the
+headless setup needed in CI and Docker.
+
+## License
+
+Apache License 2.0; the full text is in `LICENSE`. `NOTICE` records the National Security Agency
+attribution, and `licenses/` holds the third-party license texts. GPL-licensed code is confined to
+`GPL/` (see `DevGuide.md`, "Licensing and Copyright").
